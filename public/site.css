@@ -123,3 +123,12 @@ small,.field,.note,.links,.modes a{color:var(--muted)}
 #records a,#records button{font-size:14px}
 #records input[hidden],#records button[hidden]{display:none}
 #paidSummary:not(:empty){padding:8px 0;color:var(--accent);font-weight:750}
+#community p,#community h3{margin:10px 0}
+#community [hidden]{display:none}
+#community .btn{font-size:14px;padding:10px 14px;margin:5px 0}
+#community .btn:disabled{opacity:.6}
+.jobpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jobpair input{width:100%;display:block;background:white;border:1px solid #aec1b9;padding:10px;border-radius:5px;margin:5px 0;font-size:16px}
+#community .attest{display:block;line-height:1.5;font-weight:550;margin:10px 0}
+#community input[type=checkbox]{width:16px;height:16px;vertical-align:middle}
+#community #marketResult,#community #response,#community #areaNote{font-weight:800;color:var(--accent)}

@@ -13,4 +13,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: node check-advice.mjs
       - run: node test.mjs --live

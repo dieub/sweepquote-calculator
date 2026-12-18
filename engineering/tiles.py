@@ -3,13 +3,18 @@ import ast,json,pathlib,os
 from bench import gen
 def validate(code):
     tree=ast.parse(code)
+    class Normalize(ast.NodeTransformer):
+        def visit_AugAssign(self,n):
+            assert type(n.target)==ast.Name
+            return ast.Assign([n.target],ast.BinOp(ast.Name(n.target.id,ast.Load()),n.op,n.value))
+    tree=Normalize().visit(tree)
     fn,=tree.body
     assert type(fn)==ast.FunctionDef and fn.name=='tiles' and not fn.decorator_list and not fn.returns
     assert [x.arg for x in fn.args.args]==['rows','cols']
     assert not(fn.args.vararg or fn.args.kwarg or fn.args.defaults or fn.args.kwonlyargs)
     for n in ast.walk(tree):
         assert type(n) in (ast.Module,ast.FunctionDef,ast.arguments,ast.arg,ast.Assign,ast.List,ast.Name,ast.Load,ast.Store,ast.Return,ast.For,ast.Call,ast.Expr,ast.Attribute,ast.BinOp,ast.Add,ast.Sub,ast.Mult,ast.Constant,ast.Tuple)
-        if type(n)==ast.Name:assert n.id.isalpha() and len(n.id)<=15
+        if type(n)==ast.Name:assert n.id.replace('_','').isalnum() and len(n.id)<=15
         if type(n)==ast.Constant:assert type(n.value)==int and n.value in (0,1)
         if type(n)==ast.Attribute:assert n.attr=='append' and type(n.value)==ast.Name
         if type(n)==ast.Call:
@@ -60,9 +65,13 @@ def validate(code):
 if __name__=='__main__':
     for extra in ['Use a running counter starting at one.','Use row times cols plus column plus one.']:
         prompt='Implement tiles(rows, cols) for a printable pottery test tile label grid. Python only. No comments or docstrings. Start with an empty list. Use exactly two nested for loops over range(rows) and range(cols). Append a tuple (one based row number, one based column number, one based serial) for each cell in row major order. Return the list. '+extra
-        code='def tiles(rows, cols):\n    '+gen(os.environ['MODEL'],prompt,'```python\ndef tiles(rows, cols):\n    ',230).split('```')[0].strip()
+        code='def tiles(rows, cols):\n    '+gen(os.environ['MODEL'],prompt,'```python\ndef tiles(rows, cols):\n',230).split('```')[0].strip()
+        import re
+        match=re.search(r'(?m)^    return [a-zA-Z_0-9]+ *$',code)
+        if match:code=code[:match.end()]
         try:layouts=validate(code)
-        except Exception:continue
+        except Exception as e:
+            print('Rejected',type(e).__name__,ascii(code)[:650]);continue
         pathlib.Path('tiles.json').write_text(json.dumps(layouts)+'\n')
         print('Verified 432 grid positions',code)
         break

@@ -1,0 +1,30 @@
+name: Build and test Studio software
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: studio-build
+jobs:
+  build:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify compiler and model
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13465/llama-b13465-bin-ubuntu-x64.tar.gz -o engine.tar.gz
+          echo '9e3aa2bfe94f6c991dda3ad4b1f5b4b73cec563123eb9b0a67d2bd0e5012d096  engine.tar.gz' | sha256sum -c -
+          tar xf engine.tar.gz
+          curl --retry 2 -fsSL https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf -o model.gguf
+          echo '217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14  model.gguf' | sha256sum -c -
+          echo "ENGINE=$(dirname "$(find "$RUNNER_TEMP" -name llama-completion | head -1)")" >> "$GITHUB_ENV"
+          echo "MODEL=$RUNNER_TEMP/model.gguf" >> "$GITHUB_ENV"
+      - name: Test and build
+        env:
+          THREADS: 4
+        run: python engineering/pilot.py

@@ -28,3 +28,4 @@ out.innerHTML='<strong>'+money(rate)+'</strong>per person-hour · '+Number(hours
 form.oninput=update;form.onsubmit=e=>e.preventDefault();update();
 document.querySelector('button').onclick=async function(){const url='https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=shared_tool';try{await navigator.clipboard.writeText(url);this.textContent='Link copied'}catch{prompt('Copy this link',url)}};
 </script></html>
+<script defer src="/referral.js"></script>

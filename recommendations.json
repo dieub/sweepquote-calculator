@@ -4,20 +4,20 @@
     "scope"
   ],
   "index-0-1": [
-    "repeat",
-    "extras"
+    "extras",
+    "repeat"
   ],
   "index-1-0": [
-    "repeat",
-    "crew"
+    "crew",
+    "repeat"
   ],
   "index-1-1": [
-    "repeat",
-    "extras"
+    "crew",
+    "repeat"
   ],
   "move-out-0-0": [
-    "vacant",
-    "scope"
+    "scope",
+    "vacant"
   ],
   "move-out-0-1": [
     "vacant",
@@ -28,7 +28,7 @@
     "scope"
   ],
   "move-out-1-1": [
-    "extras",
-    "vacant"
+    "vacant",
+    "crew"
   ]
 }

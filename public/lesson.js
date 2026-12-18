@@ -7,7 +7,7 @@
  }catch{}
  const c=cards[id], area=document.createElement('section')
  area.className="example"
- area.innerHTML='<div><small>WORKED EXAMPLE · USD</small><h2></h2><p></p></div><div><b></b><p></p><button type="button" class="btn">Try these numbers ↑</button></div>'
+ area.innerHTML='<div><small>WORKED EXAMPLE · USD</small><h2></h2><p></p></div><div><b></b><p></p><button type="button" class="btn">Try these numbers</button></div>'
  area.querySelector('h2').textContent=c.title
  area.querySelector('p').textContent=c.scope
  area.querySelector('b').textContent='$'+c.total+' before tax'

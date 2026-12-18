@@ -1,0 +1,10 @@
+{
+ "crew":"Unequal shifts? Add the hours each cleaner works. For a three-hour shift and a two-hour shift, enter one cleaner and five hours.",
+ "solo":"Working solo? Include setup and the final walkthrough in your time estimate. Fifteen extra minutes adds 0.25 hours.",
+ "extras":"Name each optional extra and its price on the quote. If oven cleaning has a fixed charge, exclude that time from your labor estimate.",
+ "scope":"List the rooms and tasks included in the base price. Ask about appliance interiors before promising a total.",
+ "vacant":"For a move-out, confirm the home will be empty and utilities will be on. Ask whether the handover requires inside cabinets and closets.",
+ "repeat":"For a regular home cleaning, quote the first visit separately if it needs more work. Revisit the recurring price after timing the first clean.",
+ "pdf":"Before sending a PDF, check the customer name, scope and total. Turn off print headers and footers to keep local file paths private.",
+ "changes":"Agree on a price for additional work before starting it. Add the change to the written estimate so the customer sees the new total."
+}

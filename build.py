@@ -30,7 +30,7 @@ scores=a[:8]@a[8:].T
 assert np.isfinite(scores).all()
 results={}
 for key,row in zip(cases,scores):
-    page,team,extra=key.split('-')
+    page,team,extra=key.rsplit('-',2)
     allowed=['crew' if team=='1' else 'solo','extras' if extra=='1' else 'scope','vacant' if page=='move-out' else 'repeat','pdf','changes']
     ranks=sorted(allowed,key=lambda k:-row[list(catalog).index(k)])
     results[key]=[ranks[0],next(x for x in ranks[1:] if x in allowed[:3])]

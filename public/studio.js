@@ -11,7 +11,7 @@ function concept(m,t){
 }
 const el=id=>document.getElementById(id)
 function calc(){
- const [n,m,h,r,c,b]=Array.from(document.querySelectorAll('input'),x=>x.valueAsNumber)
+ const [n,m,h,r,c,b]=Array.from(el('planner').querySelectorAll('input'),x=>x.valueAsNumber)
  if(!el('planner').checkValidity())return el('result').textContent='Enter valid numbers for all six fields.'
  const hours=n*m/60+h
  el('result').textContent=hours.toFixed(2)+' hours · $'+(hours*r+n*c).toFixed(2)+' target · '+(b>=hours?Math.floor((b-hours)*60)+' minutes spare':Math.ceil((hours-b)*60)+' minutes over budget')

@@ -1,8 +1,10 @@
 name: Build and test Studio software
 on:
+  schedule:
+    - cron: '17 11 * * 2'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency: studio-build
 jobs:
   build:
@@ -27,5 +29,16 @@ jobs:
       - name: Test and build
         env:
           THREADS: 4
-          TRIAL: ${{ github.event_name }}
-        run: python engineering/pilot.py
+
+        run: |
+          python engineering/check.py
+          python engineering/pilot.py
+          node engineering/check.cjs
+      - name: Publish validated data only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- experiments.json; then exit 0; fi
+          sha=$(git rev-parse HEAD:experiments.json)
+          gh api --silent --method PUT "repos/$GITHUB_REPOSITORY/contents/experiments.json" -f message="Publish verified Studio experiment" -f sha="$sha" -f content="$(base64 -w0 experiments.json)"

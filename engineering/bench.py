@@ -7,6 +7,6 @@ def gen(model,prompt,prefix,n):
     return r.stdout.split('[end of text]')[0].strip()
 def bench(m):
     for task in ['Total steps over days when steps is a daily count. Parameters steps, days','Total project price. Parameters minutes per unit, units produced, hourly rate, fixed fee. Names minutes, units, rate, fee','Number of hours needed given seconds per item and item count. Parameters seconds, count']:
-        print(m,gen(m,task+'. Give a single Python arithmetic expression using all variable names. No explanation.','```python\nresult = ',32).split('\n')[0],flush=True)
+        print(m,gen(m,task+'. Give a single Python arithmetic expression using all variable names. No explanation.','```python\ndef compute(' + ('steps, days' if 'steps' in task else 'minutes, units, rate, fee' if 'rate' in task else 'seconds, count') + '):\n    return ',32).split('\n')[0],flush=True)
 if __name__=='__main__':
     for m in ['/opt/sq-invent/candidate.gguf','/opt/sweepquote/qwen.gguf']:bench(m)

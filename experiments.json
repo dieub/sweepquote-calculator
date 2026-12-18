@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Garden Bed Volume Calculator",
+    "output": "cubic feet of soil needed",
+    "inputs": {
+      "length": 10,
+      "width": 5,
+      "depth": 2
+    },
+    "tree": [
+      "*",
+      [
+        "*",
+        "length",
+        "width"
+      ],
+      "depth"
+    ],
+    "example": 100
+  }
+]

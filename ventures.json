@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "title": "Ceramic Glaze Tracker",
+    "audience": "pottery studios",
+    "unit": "glazed bowl",
+    "fields": [
+      "firing temp",
+      "glaze batch",
+      "kiln zone",
+      "cooling time"
+    ],
+    "stages": [
+      "mixed",
+      "fired",
+      "cooled",
+      "finished"
+    ],
+    "checks": [
+      "mix clay and glaze",
+      "load into kiln zone",
+      "monitor cooling rate",
+      "inspect surface finish"
+    ],
+    "date": "2026-12-18"
+  }
+]

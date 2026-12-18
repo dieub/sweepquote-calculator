@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable pottery test tile labels and glaze grid | SweepQuote</title>
+<meta name="description" content="Number pottery glaze test tiles and print a matching reference sheet. Customize the batch prefix, layout and first number. Free, no account.">
+<link rel="canonical" href="https://sweepquote-calculator.pages.dev/tiles">
+<style>
+*{box-sizing:border-box}body{background:#f6f3ec;color:#342b26;font:16px/1.5 system-ui;margin:3% auto;padding:0 5%;max-width:1050px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #bfb3a8;padding-bottom:18px}a{color:inherit}h1,h2{font:normal clamp(34px,6vw,62px)/1.08 Georgia;letter-spacing:-.03em;margin:32px 0 12px}h2{font-size:32px}p{max-width:67ch}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;margin:24px 0}input,button,.buy{font:inherit;border:1px solid #ad9a8b;border-radius:5px;padding:10px;color:inherit;background:white}input{width:100%;margin-top:6px}button,.buy{background:#823d27;color:white;text-decoration:none;padding:11px 20px;cursor:pointer;display:inline-block}button:disabled{opacity:.5}#grid{display:grid;gap:5px;margin:18px 0;min-width:var(--width);grid-template-columns:repeat(var(--n),minmax(0,1fr))}article{min-height:82px;background:white;border:1px dashed #ae9788;padding:8px;overflow-wrap:anywhere}article b{font:600 18px system-ui;display:block}small{color:#765a4a}main{overflow:auto}aside{border-top:1px solid #bfb3a8;margin-bottom:38px}#batch{display:none}
+@media print{header,h1,p,form,nav,aside{display:none}#batch{display:block;margin-bottom:8px}body{background:white;margin:0;padding:0}main{overflow:visible}#grid{min-width:0;gap:0}article{break-inside:avoid;min-height:16mm;padding:1mm}article b{font-size:10pt}small{font-size:8pt}}
+</style>
+<header><b>SweepQuote / Ceramics</b><a href="/workspaces#sq-ceramic-glaze-tracker-20261218">Try the glaze tracker</a></header>
+<h1>Glaze test tile labels</h1>
+<p>Give each tile a reference code and a place on the sheet. Print twice to keep one grid intact and cut the other into paper labels for your records.</p>
+<form id="settings">
+<label>Batch prefix<input maxlength="8" required value="BIS"></label>
+<label>First number<input type="number" min="1" max="9999" required value="1"></label>
+<label>Rows<input type="number" min="1" max="12" required value="3"></label>
+<label>Columns<input type="number" min="1" max="8" required value="4"></label>
+</form><nav><output id="count" aria-live="polite">Loading layout…</output><button id="print" disabled>Print / Save PDF</button></nav>
+<main><b id="batch"></b><div id="grid"></div></main>
+<aside><h2>What happened to each tile?</h2><p>Use the same code in Ceramic Glaze Tracker to record glaze batch, firing temperature, kiln zone and cooling time. Filter your records, print a report or export a CSV.</p>
+<a class="buy" id="buy" href="https://sweepquote.gumroad.com/l/sq-ceramic-glaze-tracker-20261218?utm_source=tile_labels">Get Ceramic Glaze Tracker · $7</a>
+<p><small>One-time download for desktop Chrome or Edge. The label generator is free. Entries stay in this tab.</small></p></aside>
+<script src="/tiles.js"></script></html>

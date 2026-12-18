@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Ceramic Glaze Tracker",
+    "audience": "pottery studios",
+    "unit": "glazed bowl",
+    "fields": [
+      "firing temp",
+      "glaze batch",
+      "kiln zone",
+      "cooling time"
+    ],
+    "stages": [
+      "mixed",
+      "fired",
+      "cooled",
+      "finished"
+    ],
+    "slug": "sq-ceramic-glaze-tracker-20261218"
+  }
+]

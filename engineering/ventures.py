@@ -25,6 +25,7 @@ def build(i):
         assert len(set(x.lower() for x in values))==len(values)
         clean[k]=values[0] if single else values
     assert all(len(t.split())>=3 for t in clean['checks'])
+    assert "complete" not in [s.lower() for s in clean["stages"]]
     assert not re.search('recipient|mail |zip code|delivery|returned|postal',str(clean),re.I)
     assert len(clean['title'])<=45 and len(clean['unit'])<30
     assert not re.search(r'cleaning|garden|suppl[iy]er name|customer name|address|password|patient|doctor|health|safety|medical|legal|nurs|drug|weapon|firearm|credit|payment|tax |chemical|bank|email|phone|child|gambl|crypto|personal|diagnos|invest|insurance|pharma|mortgage|account number|client name|password|secret|contact info',str(clean),re.I)

@@ -5,3 +5,4 @@ https://sweepquote-calculator.pages.dev/cleaning-hourly-rate
 https://sweepquote-calculator.pages.dev/job-report
 https://sweepquote-calculator.pages.dev/studio
 https://sweepquote-calculator.pages.dev/garden
+https://sweepquote-calculator.pages.dev/workspaces

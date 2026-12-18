@@ -43,6 +43,10 @@ async function loadExperiments(){
    }catch{answer.textContent='Check each value and avoid division by zero.'}
   }
   form.oninput()
+  const garden=item.title==='Garden Bed Volume Calculator'
+  const cta=add('a',garden?'Calculate bags and plan a multi-bed order':'Compare up to 200 rows with Studio · $7')
+  cta.href=garden?'/garden':'https://sweepquote.gumroad.com/l/sq-garden-studio?utm_source=studio_preview&utm_content='+encodeURIComponent(item.title)
+  if(!garden)add('small','The desktop Garden Bed Planner includes an optional Check for tools feature. Load this experimental calculator while listed and save a local project to keep it.')
  }
 }
 if(typeof document!=='undefined')loadExperiments().catch(()=>{})

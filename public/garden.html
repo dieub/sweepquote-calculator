@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raised bed soil calculator | Cubic feet, yards and bags</title>
+<meta name="description" content="Estimate soil for a rectangular garden bed in cubic feet, cubic yards and bags. Enter length and width in feet and depth in inches.">
+<link rel="canonical" href="https://sweepquote-calculator.pages.dev/garden">
+<style>
+body{margin:42px auto;padding:0 5%;max-width:940px;background:#f6f4ec;color:#183e34;font:17px/1.55 system-ui}header,section,form{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between}header{border-bottom:1px solid #bac6b6;padding-bottom:20px}a{color:inherit}h1,h2{font:normal clamp(40px,6vw,72px)/1.05 Georgia;letter-spacing:-.03em;margin:48px 0 14px}h2{font-size:35px}form{margin:30px 0}label{flex:1;min-width:145px}input{box-sizing:border-box;width:100%;display:block;padding:12px 10px;color:inherit;background:#fff;border:1px solid #97a995;border-radius:5px;font:inherit}output{display:block;padding:24px;background:#193f34;color:white;border-radius:10px;font:normal 26px/1.4 Georgia}p{max-width:69ch}article{border-top:1px solid #bac6b6;margin-top:38px}.buy{display:inline-block;text-decoration:none;background:#e9c478;color:#273625;padding:13px 19px;font-weight:bold;border-radius:5px}small{display:block;margin-top:14px}
+</style>
+<header><b>SweepQuote　/　Studio</b><a href="/studio#experiments">More calculators</a></header>
+<h1>How much soil do you need?</h1>
+<p>Measure the inside of one rectangular bed. Enter the depth you plan to fill, allowing for any existing soil.</p>
+<form id="bed">
+<label>Length (ft)<input type="number" required min="0.01" max="10000" step="any" value="8"></label>
+<label>Width (ft)<input type="number" required min="0.01" max="10000" step="any" value="4"></label>
+<label>Depth (in)<input type="number" required min="0.01" max="1200" step="any" value="6"></label>
+<label>Bag size (ft³)<input type="number" required min="0.01" max="1000" step="any" value="1.5"></label>
+</form><output id="answer"></output>
+<small>Length × width × depth in inches ÷ 12 gives cubic feet. Divide by 27 for cubic yards. Bags round up to the next whole bag.</small>
+<article><h2>Planning several beds?</h2><p>Two 8 × 4 ft beds filled 6 inches deep take 32 cubic feet. Add 10% extra and you’ll need 24 bags at 1.5 cubic feet each. At $5 per bag, that’s $120 before tax and delivery.</p>
+<p>The desktop planner combines up to 200 beds into one order. Set an allowance, compare prices, save your plan and export a CSV or printable summary.</p>
+<a class="buy" href="https://sweepquote.gumroad.com/l/sq-garden-studio?utm_source=garden_demo">Get Garden Bed Planner · $7</a>
+<small>One-time purchase on Gumroad. Download the ZIP, extract it and open Studio.html in desktop Chrome or Edge. The garden planner works offline.</small></article>
+<script src="/garden.js"></script></html>

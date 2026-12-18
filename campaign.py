@@ -29,7 +29,13 @@ if '--check' in sys.argv: print('Verified',len(cards),'lessons')
 elif previous.get('week')!=week or 'focus' not in previous:
     current=counts()
     topic=focus(previous.get('downloads'),current,previous.get('focus'))
-    key=choose(topic)
+    from signed_plan import recommendation
+    plan=recommendation(cards,history)
+    if plan:
+        key,topic=plan
+        print('Source: signed SweepQuote agent')
+    else:
+        key=choose(topic)
     print('Download snapshot',current,'resource',topic)
     assert key in cards and key not in history[-4:]
     p.write_text(json.dumps(dict(week=week,feature=key,downloads=current,focus=topic,recent=(history+[key])[-4:]))+'\n')

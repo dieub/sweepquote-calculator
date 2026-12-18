@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - id: needed
         run: |
+          python signed_plan.py
           python audience.py
           python campaign.py --check
           if ! grep -q "$(date -u +%G-W%V)" edition.json || ! jq -e .focus edition.json >/dev/null; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi

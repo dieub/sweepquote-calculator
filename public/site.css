@@ -135,3 +135,6 @@ small,.field,.note,.links,.modes a{color:var(--muted)}
 #review{background:#eef4ef;border-radius:6px;padding:10px 14px;margin:10px 0}
 #review input{display:block;background:white;padding:8px;width:100%;max-width:190px;border:1px solid #aec1b9;border-radius:5px;font-size:16px}
 #effective{font-weight:800}#invite{color:var(--accent);background:none;border:0;padding:10px 0;text-align:left;text-decoration:underline;font-size:14px;font-weight:700}
+#lessonNote{margin:12px 0;color:var(--muted);font-size:14px}
+.example .copyLesson,.example a{font-size:14px;text-decoration:underline;cursor:pointer;background:none;color:var(--accent);border:none;padding:10px 0;font-weight:700;text-align:left}
+.example [role=status]{overflow-wrap:anywhere;font-size:13px}

@@ -8,27 +8,27 @@
     "repeat"
   ],
   "index-1-0": [
-    "crew",
-    "repeat"
+    "repeat",
+    "crew"
   ],
   "index-1-1": [
-    "crew",
-    "repeat"
+    "extras",
+    "crew"
   ],
   "move-out-0-0": [
     "scope",
     "vacant"
   ],
   "move-out-0-1": [
-    "vacant",
-    "extras"
+    "extras",
+    "vacant"
   ],
   "move-out-1-0": [
     "crew",
     "scope"
   ],
   "move-out-1-1": [
-    "vacant",
-    "crew"
+    "crew",
+    "extras"
   ]
 }

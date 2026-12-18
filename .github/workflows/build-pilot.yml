@@ -32,13 +32,16 @@ jobs:
 
         run: |
           python engineering/check.py
-          python engineering/pilot.py
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then python engineering/pilot.py; fi
+          python engineering/ventures.py
           node engineering/check.cjs
       - name: Publish validated data only
         env:
           GH_TOKEN: ${{ github.token }}
         if: github.ref == 'refs/heads/main'
         run: |
-          if git diff --quiet -- experiments.json; then exit 0; fi
-          sha=$(git rev-parse HEAD:experiments.json)
-          gh api --silent --method PUT "repos/$GITHUB_REPOSITORY/contents/experiments.json" -f message="Publish verified Studio experiment" -f sha="$sha" -f content="$(base64 -w0 experiments.json)"
+          for file in ventures.json experiments.json; do
+            if git diff --quiet -- "$file"; then continue; fi
+            sha=$(git rev-parse HEAD:"$file")
+            gh api --silent --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" -f message="Publish validated Studio data" -f sha="$sha" -f content="$(base64 -w0 "$file")"
+          done

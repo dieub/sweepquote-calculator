@@ -1,0 +1,10 @@
+{
+"guest":{"title":"A guest-ready clean before visitors arrive","scope":"Confirm the guest bath and spare room are included. Offer fresh linens as a separate fixed charge if the customer supplies them.","crew":2,"hours":2,"rate":35,"extra":15,"total":155},
+"handover":{"title":"A move-out with a fixed handover time","scope":"Confirm when the keys are due. Two cleaners can split the work. Charge once for appliance interiors outside those hours.","crew":2,"hours":4,"rate":35,"extra":45,"total":325},
+"weekly":{"title":"A weekly maintenance visit","scope":"Time the first clean separately. Use the shorter recurring estimate only after the baseline clean has been completed.","crew":1,"hours":2.5,"rate":40,"extra":0,"total":100},
+"oven":{"title":"A kitchen reset with oven cleaning","scope":"State whether the racks and oven door are included. Exclude oven labor from the hourly estimate if it is a fixed extra.","crew":1,"hours":3,"rate":35,"extra":30,"total":135},
+"spring":{"title":"A seasonal deep clean with baseboards","scope":"Ask which rooms need detailed edges. Include that time in the hours and avoid charging again for the same work.","crew":2,"hours":3.5,"rate":40,"extra":0,"total":280},
+"rental":{"title":"A rental turnover between bookings","scope":"Separate the laundry fee from cleaning time. Confirm the number of beds before agreeing to the turnover window.","crew":2,"hours":1.5,"rate":40,"extra":25,"total":145},
+"pets":{"title":"A home with extra pet hair","scope":"Ask about upholstered furniture. Set aside extra labor time for vacuuming and explain which surfaces the estimate covers.","crew":1,"hours":3.5,"rate":38,"extra":0,"total":133},
+"windows":{"title":"A clean with interior windows","scope":"Count reachable panes before quoting. Specify that exterior glass and inaccessible windows are excluded.","crew":2,"hours":2.5,"rate":36,"extra":40,"total":220}
+}

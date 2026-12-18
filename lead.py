@@ -10,5 +10,6 @@ offer=item['offer']
 if offer not in ['quote','review','report']:raise ValueError('unknown offer')
 print('Verified lead:',offer)
 old=json.loads(p.read_text()) if p.exists() else {}
-if offer!='quote' or old.get('offer')!=offer:
-    p.write_text(json.dumps(dict(offer=offer,day=item['day']))+'\n')
+kit=item.get('kit')
+if kit not in [None,'route','scope']:raise ValueError('invalid kit')
+p.write_text(json.dumps(dict(offer=offer,day=item['day'],kit=kit))+'\n')

@@ -1,0 +1,34 @@
+{
+  "index-0-0": [
+    "repeat",
+    "scope"
+  ],
+  "index-0-1": [
+    "repeat",
+    "extras"
+  ],
+  "index-1-0": [
+    "repeat",
+    "crew"
+  ],
+  "index-1-1": [
+    "repeat",
+    "extras"
+  ],
+  "move-out-0-0": [
+    "vacant",
+    "scope"
+  ],
+  "move-out-0-1": [
+    "vacant",
+    "extras"
+  ],
+  "move-out-1-0": [
+    "crew",
+    "scope"
+  ],
+  "move-out-1-1": [
+    "extras",
+    "vacant"
+  ]
+}

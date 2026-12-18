@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
-const base='https://sweepquote-calculator.dieubuhendwa.workers.dev'
-const store='https://dieubuhendwa.gumroad.com/l/sweepquote'
+const base='https://sweepquote-calculator.pages.dev'
+const store='https://sweepquote.gumroad.com/l/sweepquote'
 async function fetchPage(url){
  for(let i=0;i<3;i++){
  try{const r=await fetch(url,{signal:AbortSignal.timeout(12000)});assert.equal(r.status,200);return await r.text()}

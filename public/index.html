@@ -5,8 +5,8 @@
 <main><nav><b>✳ SweepQuote</b>　 /　 Residential cleaning</nav>
 <section><div><small>FREE ESTIMATE CALCULATOR</small><h1>What should you quote for this clean?</h1>
 <p>Try your crew’s numbers here. With the downloadable edition, add your business name, describe the job and save a customer-ready PDF right from Chrome.</p>
-<p><a id=buy href="https://dieubuhendwa.gumroad.com/l/sweepquote">Get SweepQuote · $29</a></p>
-<a href="https://dieubuhendwa.gumroad.com/house-cleaning-quote-calculator-for-two-person-crews">Read the two-cleaner pricing guide ↗</a></div>
+<p><a id=buy href="https://sweepquote.gumroad.com/l/sweepquote">Get SweepQuote · $29</a></p>
+<a href="https://sweepquote.gumroad.com/house-cleaning-quote-calculator-for-two-person-crews">Read the two-cleaner pricing guide ↗</a></div>
 <article><small>TRY A JOB　 /　 USD</small>
 <form id=calc>
 <label>Cleaners<input required type=number min=1 max=100 value=2></label>
@@ -17,7 +17,7 @@
 <aside><small>BEFORE YOU SEND THE QUOTE</small><div id="tips"></div></aside><footer><p><a href="/move-out">Estimate a move-out clean →</a></p><b>How to price a two-person clean</b><p>Two cleaners spending 2½ hours each means five billable hours. At $35 an hour that’s $175. Add $10 for the oven and the quote comes to $185. Substitute your own rates.</p>
 <b>What’s in the download?</b><p>An offline estimator for desktop Chrome, a quick-start guide and a sample PDF. Save your business name and rate locally. No subscription. No client database.</p></footer></main>
 <script>
-const checkout="https://dieubuhendwa.gumroad.com/l/sweepquote"
+const checkout="https://sweepquote.gumroad.com/l/sweepquote"
 if(/^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[a-zA-Z0-9_-]+$/.test(checkout)){buy.href=checkout+"?utm_source=free_calculator&utm_medium=referral";buy.textContent="Get SweepQuote · $29"}
 function quote(hours,crew,rate,extras){
  const labor=Math.round(hours*crew*Math.round(rate*100))

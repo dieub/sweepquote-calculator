@@ -15,7 +15,7 @@
  const f=document.querySelector('#calc')
  ;[c.crew,c.hours,c.rate,c.extra].forEach((v,i)=>f.elements[i].value=v)
  f.dispatchEvent(new Event('input'))
- document.querySelector('#buy').href='https://dieubuhendwa.gumroad.com/l/sweepquote?utm_source=worked_example&utm_campaign='+id
+ document.querySelector('#buy').href='https://sweepquote.gumroad.com/l/sweepquote?utm_source=worked_example&utm_campaign='+id
  f.scrollIntoView({block:'center'})
  }
  document.querySelector('footer').before(area)

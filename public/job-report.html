@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before and after cleaning report · SweepQuote</title>
+<meta name="description" content="Create a room-by-room cleaning completion report with before and after photos. Print or save locally as a PDF. Free, no login.">
+<link rel="canonical" href="https://sweepquote-calculator.pages.dev/job-report">
+<style>
+@font-face{font-family:Manrope;src:url(/manrope.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f5;color:#182e29;font:16px/1.5 Manrope,system-ui}main{max-width:880px;margin:auto;padding:0 20px 48px}nav,.bar,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{padding:20px 0;border-bottom:1px solid #d6dfda}a{color:#175948}nav a:first-child{font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-1px}h1{font:normal clamp(34px,5vw,54px)/1.1 Georgia;letter-spacing:-.045em;margin:34px 0 16px}h2{font-size:20px}button{font:inherit;font-weight:700;border:1px solid #175948;color:#175948;background:white;padding:10px 16px;border-radius:6px;cursor:pointer}.primary{background:#175948;color:white}section{background:white;padding:22px;border-radius:9px;border:1px solid #d6dfda;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;font-weight:700;font-size:14px}input,textarea{font:16px/1.4 system-ui;display:block;padding:11px;border:1px solid #b7c9c1;border-radius:4px;width:100%;margin:5px 0 15px;color:#183a32;background:white}input[type=file]{font-size:13px}textarea{resize:vertical}img{width:100%;height:220px;object-fit:contain;background:#f6f7f6}small{color:#4c6158}.out{display:none;white-space:pre-wrap;overflow-wrap:anywhere}.remove{font-size:13px;padding:6px}footer{padding:20px 0}#notice{color:#933}
+@media screen and (max-width:620px){.grid{display:block}section{padding:15px}img{height:auto;max-height:310px}}
+@media print{body{background:white;color:black;font:11pt/1.35 Arial}main{padding:0}nav,.screen,button,input,textarea,footer,#notice{display:none!important}h1{font-size:23pt;margin:4pt 0}section{border:none;margin:10pt 0;padding:0;break-inside:avoid}article+article{break-before:page}img{height:60mm}.out{display:block;margin:4pt 0 9pt;font-weight:400}label{font-size:11pt}.grid{gap:9pt}.empty{display:none}h2{margin:7pt 0}}
+</style>
+<main><nav><a href="/">SweepQuote</a><a href="/?utm_source=job_report#estimate">Quote the next job</a></nav>
+<h1>Cleaning completion report</h1>
+<p class="screen">Record what changed in each room, then print or save a PDF. Use photos with permission. Your entries and photos stay in this tab and disappear when you leave.</p>
+<section class="grid"><label>Cleaning business<input maxlength="85" placeholder="Business name"></label><label>Service date<input type="date" id="day"></label><label>Job reference<input maxlength="70" placeholder="Unit number or booking code"></label><label>Service<input maxlength="65" placeholder="Move-out, turnover or routine clean"></label></section>
+<div id="rooms"></div>
+<template><article><section>
+<div class="row"><h2></h2><button type="button" class="remove">Remove room</button></div>
+<label>Room or area<input placeholder="Kitchen" maxlength="55"></label>
+<div class="grid"><label>Before<input type="file" accept="image/jpeg,image/png,image/webp"><img hidden alt="Before cleaning"></label><label>After<input type="file" accept="image/jpeg,image/png,image/webp"><img hidden alt="After cleaning"></label></div>
+<label>Work completed<textarea maxlength="420" rows="3" placeholder="List surfaces, appliances and other work completed."></textarea></label>
+<label>Exceptions or follow-up<textarea maxlength="300" rows="2" placeholder="Document any existing damage, access issues or remaining tasks."></textarea></label>
+</section></article></template>
+<p id="notice" role="alert"></p><div class="bar"><button id="add">Add another room</button><button id="print" class="primary">Print / Save PDF</button></div>
+<footer><small>Need an estimate before you start? <a href="https://sweepquote.gumroad.com/l/sweepquote?utm_source=job_report&utm_medium=referral">Get the offline estimate builder for $29 once</a>. This report is free.</small></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),rooms=$('#rooms'),day=$('#day')
+const now=new Date();day.value=new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+function number(){[...rooms.children].forEach((a,i)=>{a.querySelector('h2').textContent='Area '+(i+1);a.querySelector('button').hidden=rooms.children.length===1});$('#add').disabled=rooms.children.length>=12}
+function add(){
+ const a=$('template').content.firstElementChild.cloneNode(true)
+ a.querySelector('button').onclick=()=>{if(confirm('Remove this room and its photos?')){a.remove();number()}}
+ for(const f of a.querySelectorAll('input[type=file]'))f.onchange=async()=>{
+  const img=f.nextElementSibling,file=f.files[0]
+  img.hidden=true;img.removeAttribute('src');$('#notice').textContent=''
+  if(!file)return
+  f.disabled=true;$('#print').disabled=true
+  try{
+   if(file.size>20000000||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
+   const pic=await createImageBitmap(file),c=document.createElement('canvas'),ratio=Math.min(1,1400/Math.max(pic.width,pic.height))
+   c.width=Math.round(pic.width*ratio);c.height=Math.round(pic.height*ratio)
+   c.getContext('2d').drawImage(pic,0,0,c.width,c.height);pic.close()
+   img.src=c.toDataURL('image/jpeg',0.83);await img.decode();img.hidden=false
+  }catch{f.value='';$('#notice').textContent='Select a readable JPEG, PNG or WebP photo under 20 MB.'}
+  finally{f.disabled=false;$('#print').disabled=!!document.querySelector('input:disabled')}
+ }
+ rooms.append(a);number()
+}
+$('#add').onclick=add;add()
+window.onbeforeprint=()=>document.querySelectorAll('label').forEach(label=>{
+ const f=label.querySelector('input,textarea')
+ if(f.type==='file'){label.classList.toggle('empty',label.querySelector('img').hidden);return}
+ label.classList.toggle('empty',!f.value.trim())
+ const out=label.querySelector('.out')||document.createElement('div');out.className='out';out.textContent=f.value;label.append(out)
+})
+$('#print').onclick=()=>window.print()
+</script><script src="/referral.js"></script></html>

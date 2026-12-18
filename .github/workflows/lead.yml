@@ -1,0 +1,23 @@
+name: Validate and publish the current SweepQuote tool
+on:
+  schedule:
+    - cron: '43 4,16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sweepquote-lead
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python lead.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lead.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh validated lead tool'
+            git push origin HEAD:main
+          fi

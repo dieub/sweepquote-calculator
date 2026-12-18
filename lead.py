@@ -12,4 +12,14 @@ print('Verified lead:',offer)
 old=json.loads(p.read_text()) if p.exists() else {}
 kit=item.get('kit')
 if kit not in [None,'route','scope']:raise ValueError('invalid kit')
-p.write_text(json.dumps(dict(offer=offer,day=item['day'],kit=kit))+'\n')
+# Promote only available, fixed-price guides on our own storefront.
+live=[]
+for label,title in [('scope','Cleaning Scope Change Script Pack'),('route','Cleaning Route Profit Workbook')]:
+    try:
+        url='https://sweepquote.gumroad.com/l/sq-'+label+'-kit'
+        with urllib.request.urlopen(url,timeout=10) as response:
+            html=response.read(1000000).decode()
+            if response.url==url and all(s in html for s in [title,'product:price:amount" content="7.0"','product:price:currency" content="USD"','InStock']):
+                live.append(label)
+    except OSError:pass
+p.write_text(json.dumps(dict(offer=offer,day=item['day'],kit=kit,live=live))+'\n')

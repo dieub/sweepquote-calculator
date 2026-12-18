@@ -1,5 +1,24 @@
 [
   {
+    "title": "small box volume estimator",
+    "output": "cubic units",
+    "inputs": {
+      "length": 10,
+      "width": 5,
+      "height": 4
+    },
+    "tree": [
+      "*",
+      [
+        "*",
+        "length",
+        "width"
+      ],
+      "height"
+    ],
+    "example": 200
+  },
+  {
     "title": "Garden Bed Volume Calculator",
     "output": "cubic feet of soil needed",
     "inputs": {

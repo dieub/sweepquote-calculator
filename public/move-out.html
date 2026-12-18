@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Calculate residential cleaning quotes from crew size, billable hours, hourly rates and extras. Free, no login."><title>Move-out cleaning estimate calculator | SweepQuote</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5eb;color:#103d34;font:17px/1.55 system-ui}main{width:min(1120px,90%);margin:auto}nav,footer{padding:28px 0;border-bottom:1px solid #bac8bc}section{display:grid;grid-template-columns:1.15fr 1fr;gap:7vw;align-items:center;padding:7vh 0}h1{font:normal clamp(48px,6vw,86px)/1 Georgia;letter-spacing:-.05em;margin:20px 0}article{background:#113f35;color:white;padding:9%;border-radius:26px;box-shadow:0 18px 0 #d8e7ce}small{letter-spacing:2px;font:bold 12px system-ui}label{display:flex;justify-content:space-between;align-items:center;margin:14px 0}input{width:32%;font:inherit;padding:8px;border:none;border-radius:6px;text-align:right}strong{display:block;font-size:44px;color:#c5f496}a{color:inherit}#buy{display:inline-block;background:#c5f496;padding:14px 20px;border-radius:10px;font-weight:bold;text-decoration:none}footer{border-top:1px solid #bac8bc;padding-bottom:50px}@media(max-width:760px){section{display:block}article{margin-top:32px}}
+</style>
+<main><nav><b>✳ SweepQuote</b>　 /　 Residential cleaning</nav>
+<section><div><small>FREE ESTIMATE CALCULATOR</small><h1>Pricing a move-out clean?</h1>
+<p>Include empty cabinets, baseboards and appliance interiors in your walkthrough. Count each task once, as labor or an extra. With the downloadable edition, add your business name, describe the job and save a customer-ready PDF right from Chrome.</p>
+<p><a id=buy href="https://dieubuhendwa.gumroad.com/l/sweepquote">Get SweepQuote · $29</a></p>
+<a href="https://dieubuhendwa.gumroad.com/house-cleaning-quote-calculator-for-two-person-crews">Read the two-cleaner pricing guide ↗</a></div>
+<article><small>TRY A JOB　 /　 USD</small>
+<form id=calc>
+<label>Cleaners<input required type=number min=1 max=100 value=2></label>
+<label>Hours each<input required type=number min=.01 step=.01 max=999 value=4></label>
+<label>Rate per cleaner ($/hr)<input required type=number min=0 max=99999 step=.01 value=35></label>
+<label>Extras ($)<input required type=number min=0 max=99999 step=.01 value=45></label></form>
+<hr>Estimated total<strong id=result></strong>Before tax</article></section>
+<footer><p><a href="/">Standard cleaning calculator →</a></p><b>How to price a two-person clean</b><p>Two cleaners spending 2½ hours each means five billable hours. At $35 an hour that’s $175. Add $10 for the oven and the quote comes to $185. Substitute your own rates.</p>
+<b>What’s in the download?</b><p>An offline estimator for desktop Chrome, a quick-start guide and a sample PDF. Save your business name and rate locally. No subscription. No client database.</p></footer></main>
+<script>
+const checkout="https://dieubuhendwa.gumroad.com/l/sweepquote"
+if(/^https:\/\/[a-z0-9-]+\.gumroad\.com\/l\/[a-zA-Z0-9_-]+$/.test(checkout)){buy.href=checkout+"?utm_source=free_calculator&utm_medium=referral";buy.textContent="Get SweepQuote · $29"}
+function quote(hours,crew,rate,extras){
+ const labor=Math.round(hours*crew*Math.round(rate*100))
+ return {labor,total:labor+Math.round(extras*100)}
+}
+calc.oninput=()=>{let [c,h,r,e]=Array.from(calc.elements,x=>+x.value);result.textContent=calc.checkValidity()?'$'+(quote(h,c,r,e).total/100).toFixed(2):'Check inputs'}
+calc.oninput()
+</script></html>

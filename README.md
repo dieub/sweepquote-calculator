@@ -1,5 +1,7 @@
 # SweepQuote • Free house cleaning estimate tools
 
+[Check what a flat-rate cleaning job pays per person-hour](https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=github). Free to embed. A $180 job with $20 of expenses and five person-hours leaves $32 per person-hour before payroll and overhead.
+
 [Calculate a house cleaning quote](https://sweepquote-calculator.pages.dev/?utm_source=github) · [Price a move-out](https://sweepquote-calculator.pages.dev/move-out?utm_source=github) · [Print a blank estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github)
 
 ## Take a quote form to your next walkthrough

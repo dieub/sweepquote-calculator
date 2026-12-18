@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cleaning job hourly rate calculator | SweepQuote</title>
+<link rel="canonical" href="https://sweepquote-calculator.pages.dev/cleaning-hourly-rate">
+<style>*{box-sizing:border-box}body{background:#e6f3ff;color:#112957;font:16px/1.5 system-ui;margin:0;padding:clamp(10px,3vw,32px)}main{margin:auto;max-width:660px;background:white;border-radius:24px;padding:clamp(16px,4vw,36px)}a,button{color:#2146d8;font-weight:700}h1{letter-spacing:-.045em;line-height:1.08;font-size:clamp(30px,5vw,44px);margin:18px 0}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}label{font-weight:650}input,textarea{font:inherit;border:1px solid #aac1df;border-radius:10px;padding:10px;width:100%;color:inherit}output{display:block;background:#112957;color:white;border-radius:18px;padding:18px;margin:18px 0}strong{display:block;font-size:32px;color:#a6e4ff}button,.cta{display:inline-block;background:#234cf2;color:white;padding:12px 16px;border:0;border-radius:12px;text-decoration:none;font-size:16px;cursor:pointer}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}small{display:block;margin-top:14px}</style>
+<main><a target="_blank" rel="noopener" href="https://sweepquote-calculator.pages.dev/?utm_source=rate_widget">✦ SweepQuote</a>
+<h1>What does this cleaning job pay per hour?</h1>
+<p>Check a flat fee against your target before you accept a job. Use US dollars and count yourself if you clean.</p>
+<form id="rates">
+<label>Job price ($)<input type=number min=0 step=.01 value=180 required></label>
+<label>Supplies and travel ($)<input type=number min=0 step=.01 value=20 required></label>
+<label>Cleaners<input type=number min=1 step=1 value=2 required></label>
+<label>Hours per cleaner<input type=number min=.01 step=.01 value=2.5 required></label>
+<label>Target per person/hour ($)<input type=number min=0 step=.01 value=35 required></label></form>
+<output aria-live="polite"></output>
+<a class="cta" target="_blank" rel="noopener" href="https://sweepquote-calculator.pages.dev/?utm_source=hourly_rate#estimate">Build a free estimate →</a>
+<p><a target="_blank" rel="noopener" href="https://sweepquote.gumroad.com/l/sweepquote?utm_source=rate_checker&utm_medium=referral">Create customer PDFs with SweepQuote · $29 once</a></p>
+<small>Subtract direct expenses from the price, then divide by total person-hours. This is revenue available for labor and overhead before payroll and taxes. Entries stay in this tab.</small>
+<details><summary>Share or embed this free calculator</summary><p>Share the blank example without your numbers.</p>
+<button type=button>Copy link</button><p>Or paste this HTML into your website.</p>
+<textarea readonly rows=5>&lt;iframe src="https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=embed" title="Cleaning hourly rate calculator" width="100%" height="990" loading="lazy"&gt;&lt;/iframe&gt;</textarea></details></main>
+<script>
+const form=document.querySelector('form'),out=document.querySelector('output'),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+function update(){
+const [price,cost,people,time,target]=Array.from(form.elements,x=>x.valueAsNumber),hours=people*time,rate=(price-cost)/hours,goal=target*hours+cost;
+if(!form.checkValidity()||![rate,goal,hours].every(Number.isFinite)){out.textContent='Check all five inputs. Use at least one cleaner and positive hours.';return}
+const diff=Math.round(goal*100)-Math.round(price*100);
+out.innerHTML='<strong>'+money(rate)+'</strong>per person-hour · '+Number(hours.toFixed(2))+' total hours<br>Target job price <b>'+money(goal)+'</b>. '+(diff>0?'Add '+money(diff/100)+' to reach it.':diff<0?money(-diff/100)+' above target.':'Right on target.')
+}
+form.oninput=update;form.onsubmit=e=>e.preventDefault();update();
+document.querySelector('button').onclick=async function(){const url='https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=shared_tool';try{await navigator.clipboard.writeText(url);this.textContent='Link copied'}catch{prompt('Copy this link',url)}};
+</script></html>

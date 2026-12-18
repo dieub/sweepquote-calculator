@@ -16,8 +16,9 @@ jobs:
           persist-credentials: false
       - id: needed
         run: |
+          python audience.py
           python campaign.py --check
-          if ! grep -q "$(date -u +%G-W%V)" edition.json; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
+          if ! grep -q "$(date -u +%G-W%V)" edition.json || ! jq -e .focus edition.json >/dev/null; then echo "yes=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.needed.outputs.yes
         uses: actions/setup-python@v5
         with:
@@ -49,8 +50,9 @@ jobs:
           name: edition
       - run: |
           jq -e --slurpfile data public/lessons.json '.feature as $id | $data[0] | has($id)' edition.json
+          python render.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add edition.json
+          git add edition.json README.md
           git commit -m 'Publish this week’s cleaning example'
           git push origin HEAD:main

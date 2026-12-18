@@ -4,6 +4,16 @@
 
 [Calculate a house cleaning quote](https://sweepquote-calculator.pages.dev/?utm_source=github) · [Price a move-out](https://sweepquote-calculator.pages.dev/move-out?utm_source=github) · [Print a blank estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github)
 
+<!-- weekly -->
+## A clean with interior windows
+
+Count reachable panes before quoting. Specify that exterior glass and inaccessible windows are excluded.
+
+2 cleaner(s) × 2.5 hours × $36 + $40 extras = **$220 before tax**.
+
+[Try this example](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=windows&example=windows#estimate) · [Check earnings per person-hour](https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=github_weekly&utm_campaign=windows) · [Review a paid job](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=windows#review-job)
+<!-- /weekly -->
+
 ## Take a quote form to your next walkthrough
 
 [Download the free offline form](https://github.com/dieub/sweepquote-calculator/releases/latest/download/SweepQuote-Free-Form.html). Save the HTML file and open it in Chrome. Fill in the work, exclusions and total, then print or save a PDF. The form leaves the arithmetic to you and keeps your entries in the open tab. Save the PDF before closing it.

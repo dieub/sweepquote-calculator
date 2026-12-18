@@ -119,3 +119,7 @@ small,.field,.note,.links,.modes a{color:var(--muted)}
 .saver button{appearance:none;border:0;background:transparent;font:inherit;color:var(--accent);font-weight:750;cursor:pointer;padding:7px 0}
 .saver button:hover,.market #benchmark a:hover{color:var(--ink)}
 .geo input:focus,.geo select:focus{outline:2px solid var(--accent);outline-offset:2px}
+#records p{margin:8px 0;overflow-wrap:anywhere}
+#records a,#records button{font-size:14px}
+#records input[hidden],#records button[hidden]{display:none}
+#paidSummary:not(:empty){padding:8px 0;color:var(--accent);font-weight:750}

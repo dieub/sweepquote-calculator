@@ -132,3 +132,6 @@ small,.field,.note,.links,.modes a{color:var(--muted)}
 #community .attest{display:block;line-height:1.5;font-weight:550;margin:10px 0}
 #community input[type=checkbox]{width:16px;height:16px;vertical-align:middle}
 #community #marketResult,#community #response,#community #areaNote{font-weight:800;color:var(--accent)}
+#review{background:#eef4ef;border-radius:6px;padding:10px 14px;margin:10px 0}
+#review input{display:block;background:white;padding:8px;width:100%;max-width:190px;border:1px solid #aec1b9;border-radius:5px;font-size:16px}
+#effective{font-weight:800}#invite{color:var(--accent);background:none;border:0;padding:10px 0;text-align:left;text-decoration:underline;font-size:14px;font-weight:700}

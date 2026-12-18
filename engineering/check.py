@@ -7,3 +7,7 @@ for expr in ['length*width','length+width+depth','__import__("os")','length**wid
     except (ValueError,ZeroDivisionError):continue
     raise AssertionError(expr)
 print('Validation regressions passed')
+from verify import signature
+volume=signature(verify(good)['tree'])
+assert volume==signature(['*','height',['*','width','length']])
+assert volume!=signature(['+','height',['*','width','length']])

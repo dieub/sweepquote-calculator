@@ -38,3 +38,24 @@ def verify(data):
         require(math.isclose(walk(root,inputs)[1],number(out),rel_tol=1e-7,abs_tol=1e-7))
     require(len(seen)>=3)
     return dict(title=labels[0],output=labels[1],inputs=data['inputs'],tree=tree,example=initial)
+
+def signature(tree):
+    # Ignore variable names but preserve repeated-use relationships.
+    import itertools
+    names=set()
+    def collect(t):
+        if isinstance(t,str):names.add(t)
+        elif isinstance(t,list):collect(t[1]);collect(t[2])
+    collect(tree)
+    def render(t,lookup):
+        if isinstance(t,str):return lookup[t]
+        if not isinstance(t,list):return str(t)
+        op=t[0]
+        def terms(node):
+            if op in ('+','*') and isinstance(node,list) and node[0]==op:
+                return terms(node[1])+terms(node[2])
+            return [render(node,lookup)]
+        parts=terms(t[1])+terms(t[2])
+        if op in ('+','*'):parts.sort()
+        return '('+op.join(parts)+')'
+    return min(render(tree,dict(zip(names,perm))) for perm in itertools.permutations('abcdef'[:len(names)]))

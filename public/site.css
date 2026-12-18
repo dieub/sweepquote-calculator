@@ -110,3 +110,12 @@ small,.field,.note,.links,.modes a{color:var(--muted)}
 .split{margin:55px auto}
 @media(max-width:680px){.market{grid-template-columns:1fr;gap:12px;padding:15px 0;margin-bottom:15px}.intro{margin:24px 0}.intro p{font-size:15px}.intro h1{font-size:36px}.market p,summary{font-size:13px}.bar h2{font-size:21px}nav .btn{font-size:12px;padding:10px}}
 .split h2{font:normal clamp(32px,3.3vw,50px)/1.1 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.geo{display:grid;gap:12px}
+.geo input{display:block;background:white;color:var(--ink);width:100%;border:1px solid #aec1b9;border-radius:6px;padding:12px;font:inherit;margin-top:8px}
+.market #benchmark a,.saver button{text-decoration:underline;text-underline-offset:3px}
+.saver{display:flex;gap:0 14px;align-items:center;flex-wrap:wrap;font-size:13px}
+.saver button[hidden]{display:none}
+@media(max-width:680px){.geo{grid-template-columns:40% minmax(0,1fr)}.geo label{min-width:0}.geo input,.geo select{font-size:16px;height:47px}}
+.saver button{appearance:none;border:0;background:transparent;font:inherit;color:var(--accent);font-weight:750;cursor:pointer;padding:7px 0}
+.saver button:hover,.market #benchmark a:hover{color:var(--ink)}
+.geo input:focus,.geo select:focus{outline:2px solid var(--accent);outline-offset:2px}

@@ -27,3 +27,7 @@ For a team rate that already includes both people, use 2½ hours instead. Agree 
 ## Source and checks
 
 The free site is in `public/`. The calculators use USD. Run `node check-advice.mjs` for offline recommendation tests and `node test.mjs --live` to check the calculator examples and published product. Weekly examples use reviewed content from `public/lessons.json`.
+
+## ZIP lookup
+
+December 2026 US postal names adapted from [GeoNames](https://download.geonames.org/export/zip/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ambiguous places excluded. Every rate records the Care.com table linked in the calculator. Run node postal-test.mjs after refreshing provider starting rates.

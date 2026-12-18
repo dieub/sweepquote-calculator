@@ -1,0 +1,27 @@
+# SweepQuote • Free house cleaning estimate tools
+
+[Calculate a house cleaning quote](https://sweepquote-calculator.pages.dev/?utm_source=github) · [Price a move-out](https://sweepquote-calculator.pages.dev/move-out?utm_source=github) · [Print a blank estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github)
+
+## Take a quote form to your next walkthrough
+
+[Download the free offline form](https://github.com/dieub/sweepquote-calculator/releases/latest/download/SweepQuote-Free-Form.html). Save the HTML file and open it in Chrome. Fill in the work, exclusions and total, then print or save a PDF. The form leaves the arithmetic to you and keeps your entries in the open tab. Save the PDF before closing it.
+
+## How much time should you bill?
+
+Add up each cleaner’s time when quoting per person. At an example rate of $35 per cleaner per hour, two people on site for 2½ hours contribute five billable hours.
+
+| Item | Calculation | Amount |
+|---|---|---:|
+| Labor | 2 × 2.5 × $35 | $175 |
+| Oven interior, outside the hourly work | Flat charge | $10 |
+| Estimate before tax | | **$185** |
+
+For a team rate that already includes both people, use 2½ hours instead. Agree on extras before work starts.
+
+## Want the calculator and customer PDF together?
+
+[SweepQuote for desktop Chrome](https://sweepquote.gumroad.com/l/sweepquote?utm_source=github_readme&utm_medium=referral) calculates crew labor and extras in the same form, remembers your rate locally and leaves it off the customer PDF. The offline edition costs $29 once.
+
+## Source and checks
+
+The free site is in `public/`. The calculators use USD. Run `node check-advice.mjs` for offline recommendation tests and `node test.mjs --live` to check the calculator examples and published product. Weekly examples use reviewed content from `public/lessons.json`.

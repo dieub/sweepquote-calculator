@@ -5,13 +5,13 @@
 [Calculate a house cleaning quote](https://sweepquote-calculator.pages.dev/?utm_source=github) · [Price a move-out](https://sweepquote-calculator.pages.dev/move-out?utm_source=github) · [Print a blank estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github)
 
 <!-- weekly -->
-## A clean with interior windows
+## A weekly maintenance visit
 
-Count reachable panes before quoting. Specify that exterior glass and inaccessible windows are excluded.
+Time the first clean separately. Use the shorter recurring estimate only after the baseline clean has been completed.
 
-2 cleaner(s) × 2.5 hours × $36 + $40 extras = **$220 before tax**.
+1 cleaner(s) × 2.5 hours × $40 + $0 extras = **$100 before tax**.
 
-[Try this example](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=windows&example=windows#estimate) · [Check earnings per person-hour](https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=github_weekly&utm_campaign=windows) · [Review a paid job](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=windows#review-job)
+[Try this example](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=weekly&example=weekly#estimate) · [Fill in a free estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github_weekly&utm_campaign=weekly) · [Review a paid job](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=weekly#review-job)
 <!-- /weekly -->
 
 ## Take a quote form to your next walkthrough

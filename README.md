@@ -5,13 +5,13 @@
 [Calculate a house cleaning quote](https://sweepquote-calculator.pages.dev/?utm_source=github) · [Price a move-out](https://sweepquote-calculator.pages.dev/move-out?utm_source=github) · [Print a blank estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github)
 
 <!-- weekly -->
-## A weekly maintenance visit
+## A move-out with a fixed handover time
 
-Time the first clean separately. Use the shorter recurring estimate only after the baseline clean has been completed.
+Confirm when the keys are due. Two cleaners can split the work. Charge once for appliance interiors outside those hours.
 
-1 cleaner(s) × 2.5 hours × $40 + $0 extras = **$100 before tax**.
+2 cleaner(s) × 4 hours × $35 + $45 extras = **$325 before tax**.
 
-[Try this example](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=weekly&example=weekly#estimate) · [Fill in a free estimate](https://sweepquote-calculator.pages.dev/cleaning-estimate-template?utm_source=github_weekly&utm_campaign=weekly) · [Review a paid job](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=weekly#review-job)
+[Try this example](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=handover&example=handover#estimate) · [Check earnings per person-hour](https://sweepquote-calculator.pages.dev/cleaning-hourly-rate?utm_source=github_weekly&utm_campaign=handover) · [Review a paid job](https://sweepquote-calculator.pages.dev/?utm_source=github_weekly&utm_campaign=handover#review-job)
 <!-- /weekly -->
 
 ## Take a quote form to your next walkthrough
